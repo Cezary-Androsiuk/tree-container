@@ -25,7 +25,7 @@ public:
     }
 #endif // TREE_ELEMENTS_NAMING
 
-    const TreeElement<DataType> &getRootElement()
+    TreeElement<DataType> &getRootElement()
     {
         return m_rootElement;
     }

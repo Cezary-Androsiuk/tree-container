@@ -22,18 +22,21 @@ class TreeElement
         , m_parentElement{parent}
         , m_data{nullptr}
     {
-
+        printf("Created TreeElement\n");
     }
 #else // TREE_ELEMENTS_NAMING
     TreeElement(TreeElement<DataType> *parent) noexcept
         : m_parentElement{parent}
         , m_data{nullptr}
     {
-
+        printf("Created TreeElement\n");
     }
 #endif // TREE_ELEMENTS_NAMING
 
 public:
+
+    TreeElement(const TreeElement<DataType>&) = delete;
+    TreeElement<DataType>& operator=(const TreeElement<DataType>&) = delete;
 
     ~TreeElement() noexcept
     {
@@ -48,7 +51,11 @@ public:
         return *this;
     }
 
-    std::string toJsonString(std::string (DataType::*methodDataToJsonString)() const) noexcept
+    const TreeElement<DataType> &toConstRef() const noexcept{
+        return *this;
+    }
+
+    std::string toJsonString(std::string (DataType::*methodDataToJsonString)() const) const noexcept
     {
         std::string string("{");
 
@@ -122,12 +129,20 @@ public:
         return m_childrenElements;
     }
 
-    int getChildrenElementsCount() noexcept
+    int getChildrenElementsCount() const noexcept
     {
         return m_childrenElements.size();
     }
 
-    TreeElement<DataType> &getChildrenElement(int position)
+    TreeElement<DataType> &getChildElement(int position)
+    {
+        if(position >= m_childrenElements.size())
+            throw NotExistingChildTreeException(position, m_childrenElements.size());
+
+        return m_childrenElements[position];
+    }
+
+    const TreeElement<DataType> &getConstChildElement(int position) const
     {
         if(position >= m_childrenElements.size())
             throw NotExistingChildTreeException(position, m_childrenElements.size());
@@ -150,26 +165,26 @@ public:
     }
 
 #if TREE_ELEMENTS_NAMING
-    const TreeElement<DataType> &createChildrenElement(const std::string &elementName, DataType *data)
+    TreeElement<DataType> &createChildElement(const std::string &elementName, DataType *data)
     {
-        TreeElement<DataType> *childrenElement = new TreeElement<DataType>(elementName, this);
-        childrenElement->setData(data);
+        TreeElement<DataType> *childElement = new TreeElement<DataType>(elementName, this);
+        childElement->setData(data);
 
-        m_childrenElements.push_back(childrenElement);
-        return *childrenElement;
+        m_childrenElements.push_back(childElement);
+        return *childElement;
     }
 #else
-    const TreeElement<DataType> &createChildrenElement(DataType *data)
+    TreeElement<DataType> &createChildElement(DataType *data)
     {
-        TreeElement<DataType> *childrenElement = new TreeElement<DataType>(this);
-        childrenElement->setData(data);
+        TreeElement<DataType> *childElement = new TreeElement<DataType>(this);
+        childElement->setData(data);
 
-        m_childrenElements.push_back(childrenElement);
-        return *childrenElement;
+        m_childrenElements.push_back(childElement);
+        return *childElement;
     }
 #endif
 
-    void deleteChildrenElement(int position)
+    void deleteChildElement(int position)
     {
         if(m_childrenElements.size() >= position)
             throw NotExistingChildTreeException(position, m_childrenElements.size());
