@@ -3,20 +3,34 @@
 
 #include <cstdio>
 
-#define TREE_CONTAINER_VERBOSE true
+#include "TreeConfig.h"
+#include "TreeElement.h"
 
 template<typename DataType>
 class TreeContainer
 {
 public:
-    TreeContainer();
+#if TREE_ELEMENTS_NAMING
+    TreeContainer()
+        : m_rootElement{"root", nullptr}
+    {
 
-    void setData(DataType *data);
-    DataType *dropData();
-    void deleteData();
+    }
+#else // TREE_ELEMENTS_NAMING
+    TreeContainer()
+        : m_rootElement{nullptr}
+    {
+
+    }
+#endif // TREE_ELEMENTS_NAMING
+
+    const TreeElement<DataType> &getRootElement()
+    {
+        return m_rootElement;
+    }
 
 private:
-    DataType *m_data;
+    TreeElement<DataType> m_rootElement;
 };
 
 #endif // TREECONTAINER_H

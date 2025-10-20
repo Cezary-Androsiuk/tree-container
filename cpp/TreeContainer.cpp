@@ -1,28 +1,28 @@
-#include "TreeContainer.h"
+#ifndef TREECONTAINER_H
+#define TREECONTAINER_H
 
-TreeContainer::TreeContainer() {}
+#include <cstdio>
 
-template<typename DataType>
-void TreeContainer<DataType>::setData(DataType *data)
-{
-    return
-}
+#include "TreeConfig.h"
+#include "TreeElement.h"
 
 template<typename DataType>
-DataType *TreeContainer<DataType>::dropData()
+class TreeContainer
 {
+public:
+    TreeContainer()
+        : m_rootElement{new TreeElement<DataType>(nullptr)}
+    {
 
-}
+    }
 
-template<typename DataType>
-void TreeContainer<DataType>::deleteData()
-{
-    if(!m_data)
-        return;
+    TreeElement<DataType> *getRootElement()
+    {
+        return m_rootElement;
+    }
 
-#if TREE_CONTAINER_VERBOSE
-    printf("deleting data")
+private:
+    TreeElement<DataType> *m_rootElement;
+};
 
-#endif
-    delete m_data;
-}
+#endif // TREECONTAINER_H

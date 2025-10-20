@@ -6,9 +6,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(TreeContainer STATIC
-  cpp/TreeContainer.cpp cpp/TreeContainer.h
-  cpp/TreeElement.h cpp/TreeElement.cpp
-  cpp/Config.hpp
+  cpp/TreeContainer.h cpp/TreeContainer.cpp
+  cpp/TreeConfig.h
+  cpp/TreeElement.h
+  cpp/TreeExceptions.h
 )
 
 target_compile_definitions(TreeContainer PRIVATE TREECONTAINER_LIBRARY)
