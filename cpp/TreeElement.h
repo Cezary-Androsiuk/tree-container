@@ -8,14 +8,13 @@
 #include "TreeConfig.h"
 #include "TreeExceptions.h"
 
-// template<typename DataType>
-// class TreeContainer;
+template<typename DataType>
+class TreeContainer;
 
 template<typename DataType>
 class TreeElement
 {
-public:
-    // friend class TreeContainer;
+    friend class TreeContainer<DataType>;
 
 #if TREE_ELEMENTS_NAMING
     TreeElement(const std::string &elementName, TreeElement<DataType> *parent) noexcept
@@ -33,6 +32,8 @@ public:
 
     }
 #endif // TREE_ELEMENTS_NAMING
+
+public:
 
     ~TreeElement() noexcept
     {

@@ -4,6 +4,7 @@
 #include <cstdio>
 
 #include "TreeConfig.h"
+
 #include "TreeElement.h"
 
 template<typename DataType>
