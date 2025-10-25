@@ -21,16 +21,12 @@ class TreeElement
         : m_elementName{elementName}
         , m_parentElement{parent}
         , m_data{nullptr}
-    {
-        printf("Created TreeElement\n");
-    }
+    {}
 #else // TREE_ELEMENTS_NAMING
     TreeElement(TreeElement<DataType> *parent) noexcept
         : m_parentElement{parent}
         , m_data{nullptr}
-    {
-        printf("Created TreeElement\n");
-    }
+    {}
 #endif // TREE_ELEMENTS_NAMING
 
 public:
@@ -207,13 +203,8 @@ public:
     /// this class is now the ower of the data - deletes it after destruction
     void setData(DataType *data) noexcept
     {
-        if(m_data){
-#if TREE_CONTAINER_VERBOSE
-            printf("replacing data from (%p) to (%p)\n", m_data, data);
-            fflush(stdout);
-#endif
+        if(m_data)
             this->deleteData();
-        }
 
         m_data = data;
     }
@@ -229,19 +220,12 @@ public:
     /// delete data from existance
     void deleteData() noexcept
     {
-        if(!m_data){
-#if TREE_CONTAINER_VERBOSE
-            printf("unable to delete null data\n");
-#endif
-            return;
+        if(m_data){
+            delete m_data;
+            m_data = nullptr;
         }
-
-#if TREE_CONTAINER_VERBOSE
-        printf("deleting data (%p)...\n", m_data);
-        fflush(stdout);
-#endif
-        delete m_data;
-        m_data = nullptr;
+        // else
+        //     throw NoDataToDeleteTreeException();
     }
 
 private:

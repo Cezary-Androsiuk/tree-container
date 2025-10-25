@@ -13,6 +13,13 @@ public:
     }
 };
 
+// class NoDataToDeleteTreeException : public std::exception{
+// public:
+//     const char *what() const noexcept override{
+//         return "No data to delete";
+//     }
+// };
+
 class NoRootParentTreeException : public std::exception{
 public:
     const char *what() const noexcept override{
